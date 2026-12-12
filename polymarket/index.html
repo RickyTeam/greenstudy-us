@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152e27">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self' https://gamma-api.polymarket.com https://clob.polymarket.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'">
+<title>Polymarket 赛事观察 | Green Study</title>
+<meta name="description" content="跟踪 CS2、英雄联盟及足球的 Polymarket 赛前价格，核算费用、滑点与组合风险，查看历史研究。">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="./desk.css">
+<script type="module" src="./desk.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol viewBox="0 0 24 24" id="i-update"><path d="M20 10a8 8 0 1 0-.7 6M20 4v6h-6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="i-search"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="i-star"><path d="m12 2 3 6.4 7 1-5 4.9 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-4.9 7-1Z"/></symbol>
+  <symbol viewBox="0 0 24 24" id="i-arrow"><path d="M5 18 19 4M7 4h12v12"/></symbol>
+  <symbol viewBox="0 0 24 24" id="i-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.5"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="/" aria-label="返回 Green Study 首页"><img src="../favicon.svg" alt="" width="32" height="32">Green Study<span>.us</span></a>
+  <nav aria-label="板块">
+   <button class="current" data-page="market">赛事行情</button>
+   <button data-page="follow">关注列表 <span id="count">0</span></button>
+   <button data-page="research">策略研究</button>
+  </nav>
+  <div class="head-actions"><span id="status" class="state" role="status">正在连接</span>
+   <button id="refresh" aria-label="刷新行情"><svg class="icon"><use href="#i-update"/></svg><span>刷新行情</span></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="overview">
+  <div class="identity">
+   <small>GREEN STUDY &nbsp; / &nbsp; PREDICTION MARKETS</small>
+   <h1>Polymarket <span>赛事观察</span></h1>
+   <p id="subtitle">未来 48 小时　·　北京时间　·　仅赛前全场</p>
+  </div>
+  <div id="stats">
+   <div><span>赛前比赛</span><strong id="games">—</strong></div>
+   <div><span>可比组合</span><strong id="combinations">—</strong></div>
+   <div><span>复核达标</span><strong id="pass">—</strong></div>
+  </div>
+ </div>
+ <p id="warning" role="status" hidden></p>
+ <section id="board">
+  <div class="controls">
+   <div id="sports" aria-label="赛事项目">
+    <button data-sport="全部" class="active">全部 <b>—</b></button>
+    <button data-sport="CS2">CS2 <b>—</b></button>
+    <button data-sport="LoL">LoL <b>—</b></button>
+    <button data-sport="足球">足球 <b>—</b></button>
+   </div>
+   <div class="tools">
+    <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="query" type="search" aria-label="搜索战队或联赛" placeholder="搜索战队或联赛" autocomplete="off"></label>
+    <select id="sort" aria-label="排序与筛选"><option value="time">开赛时间</option><option value="margin">费后估算优先</option><option value="ratio">净盈亏比优先</option><option value="valid">仅合格盘口</option><option value="passed">仅复核达标</option></select>
+   </div>
+  </div>
+  <div class="work">
+   <section class="sheet list" aria-label="赛事列表">
+    <div class="grid-head match"><span>关注</span><span>开赛时间</span><span>比赛 / 联赛</span><span>卖一报价</span><span>组合净收益率</span></div>
+    <div id="rows"></div>
+    <div id="empty"><span class="loader"></span>正在读取公开赛程与订单簿…</div>
+    <div class="pager"><span id="range">等待行情</span><div><button id="prev" aria-label="上一页">‹</button><b id="index">—</b><button id="next" aria-label="下一页">›</button></div></div>
+   </section>
+   <aside class="sheet" id="detail" aria-label="比赛分析" tabindex="-1">
+    <div class="placeholder"><small>合约详情</small><h2>选择一场比赛</h2><p>查看各个结果的报价、盈亏比、交易成本与不利变价测试。</p></div>
+   </aside>
+  </div>
+  <div class="note"><svg class="icon"><use href="#i-info"/></svg><p id="footnote">公开盘口可能延迟。净盈亏比只描述获利金额与风险金额的比例，不能用来判断中奖概率。组合收益假设各项足额成交且结算口径一致。</p></div>
+ </section>
+ <section id="research" hidden>
+   <div id="findings" class="sheet"></div>
+   <div class="sheet prose">
+    <h2>如何看一组报价</h2>
+    <div class="method"><div><b>01　检查盘口</b><p>每次只检查比赛全场的合约。默认每项 20 份，检查买卖价差不超过 0.03、盘口更新不超过 180 秒，临近开赛 10 分钟停止提示。</p></div>
+    <div><b>02　核算所有结果</b><p>同一合约的两边、足球三项 YES 正常结算时每组合计回收 1。足球三项 NO 各按 10 份计算，正常结算时每组合计回收 2。费用按公开费率估算，另留每项每份 0.005 滑点。</p></div>
+    <div><b>03　复核和提醒</b><p>费后估算值至少 1%，首档深度达到模拟量的 1.25 倍，各项再变差 0.005 时仍为正。连续两轮符合后，再次读取赛程和订单簿。关注的单项到价提示独立于此规则。</p></div></div>
+    <p>网页只读取 Polymarket。缺少订单簿、报价陈旧或合约不完整时，本页不将该组合列为通过。到价关注保存在当前浏览器，在标签页可见且能更新行情时生效，不连接钱包或交易账户。</p>
+    <a href="https://docs.polymarket.com/trading/fees" target="_blank" rel="noopener noreferrer">费用说明 ↗</a>　<a href="https://docs.polymarket.com/market-data/prices-order-books" target="_blank" rel="noopener noreferrer">报价与深度 ↗</a>
+   </div>
+ </section>
+</main>
+<footer class="wrap"><span>© 2026 Green Study</span><span>独立研究　·　不提供自动交易　·　可能损失全部投入</span></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="alert-editor">
+ <h2>设置到价提醒</h2><p id="alert-side"></p>
+ <label>每份含费总成本上限<input type="number" id="threshold" min="0.0001" max="0.9999" step="0.0001" inputmode="decimal" required></label>
+ <p>两次相隔至少 20 秒的合格报价都不高于上限，且赛程复核通过后，在本页提醒一次。请保持页面可见，设置只保存在本浏览器。</p>
+ <div class="buttons"><button id="cancel">取消</button><button id="save" class="solid">保存提醒</button></div>
+</dialog>
+<noscript>请允许 JavaScript 以读取 Polymarket 的公开行情。</noscript>
+</body></html>
