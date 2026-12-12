@@ -1,4 +1,4 @@
-import {SPORTS,NAMES,scan,schedule,verify} from './engine.js';
+import {SPORTS,NAMES,scan,schedule,verify} from './quotes.v1.js';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const icon=n=>'<svg class="icon" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));

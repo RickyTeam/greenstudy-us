@@ -10,7 +10,7 @@
 <meta name="description" content="跟踪 CS2、英雄联盟及足球的 Polymarket 赛前价格，核算费用、滑点与组合风险，查看历史研究。">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="./desk.css">
-<script type="module" src="./desk.js"></script>
+<script type="module" src="./markets.v1.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -64,7 +64,7 @@
    <section class="sheet list" aria-label="赛事列表">
     <div class="grid-head match"><span>关注</span><span>开赛时间</span><span>比赛 / 联赛</span><span>卖一报价</span><span>组合净收益率</span></div>
     <div id="rows"></div>
-    <div id="empty"><span class="loader"></span>正在读取公开赛程与订单簿…</div>
+    <div id="empty"><span class="loader"></span>正在读取公开赛程与订单簿…<p class="explain">若长时间没有更新，请检查网络后重新加载。</p></div>
     <div class="pager"><span id="range">等待行情</span><div><button id="prev" aria-label="上一页">‹</button><b id="index">—</b><button id="next" aria-label="下一页">›</button></div></div>
    </section>
    <aside class="sheet" id="detail" aria-label="比赛分析" tabindex="-1">
