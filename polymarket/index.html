@@ -10,7 +10,7 @@
 <meta name="description" content="跟踪 CS2、英雄联盟及足球的 Polymarket 赛前价格，核算费用、滑点与组合风险，查看历史研究。">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="./desk.css">
-<script type="module" src="./markets.v1.js"></script>
+<script type="module" src="./markets.v2.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -71,7 +71,7 @@
     <div class="placeholder"><small>合约详情</small><h2>选择一场比赛</h2><p>查看各个结果的报价、盈亏比、交易成本与不利变价测试。</p></div>
    </aside>
   </div>
-  <div class="note"><svg class="icon"><use href="#i-info"/></svg><p id="footnote">公开盘口可能延迟。净盈亏比只描述获利金额与风险金额的比例，不能用来判断中奖概率。组合收益假设各项足额成交且结算口径一致。</p></div>
+  <div class="note"><svg class="icon"><use href="#i-info"/></svg><p id="footnote">公开盘口可能延迟。按净盈亏比排序时，仅在合格选项中取最高倍数，并默认选中该项。倍数没有体现胜率。组合收益假设各项足额成交且结算口径一致。</p></div>
  </section>
  <section id="research" hidden>
    <div id="findings" class="sheet"></div>
